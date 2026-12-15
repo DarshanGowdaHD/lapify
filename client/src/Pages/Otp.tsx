@@ -1,7 +1,9 @@
 import React from 'react';
 import { useState } from 'react';
-import axios from 'axios'
-import PaymentSuccess from './PaymentSuccess';
+import axios from 'axios';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+
 export default function Otp() {
     const [phone, setPhone] = useState("");
     const [userOtp, setUserOtp] = useState("");
@@ -10,74 +12,56 @@ export default function Otp() {
 
     const sendOtp = async () => {
         try {
-            await axios.post('http://localhost:5000/send-otp', { phone })
-            alert("OTP sent!")
-        }
-        catch (err) {
-            // console.log(error.message);
-            alert('failed to send OTP, please try again')
+            await axios.post(`${API_URL}/send-otp`, { phone });
+            alert("OTP sent!");
+        } catch (error) {
+            console.error(error);
+            alert('Failed to send OTP, please try again');
         }
     };
 
     const verifyOtp = async () => {
         try {
-            const response = await axios.post('http://localhost:5000/verify-otp', {
-                phone,
-                otp: userOtp
-            });
+            const response = await axios.post(`${API_URL}/verify-otp`, { phone, otp: userOtp });
             if (response.data.verified) {
-                setVerified(true)
-                alert("OTP verified")
+                setVerified(true);
+                alert("OTP verified");
+            } else {
+                alert("Invalid OTP");
             }
-            else {
-                alert("Invalid OTP")
-            }
+        } catch (error) {
+            console.error(error);
+            alert("OTP verification failed");
         }
-        catch (err) {
-            console.log(err.message)
-        }
-
-
-    }
+    };
 
     const checkoutHandler = async () => {
         try {
-            // Get Razorpay key
-            const { data: { key } } = await axios.get("http://localhost:5000/api/getkey");
-
-            // Create Razorpay order
-            const { data: { order } } = await axios.post("http://localhost:5000/checkout", {
-                amount: 5, // Use the product's amount
+            const { data: { key } } = await axios.get(`${API_URL}/api/getkey`);
+            const { data: { order } } = await axios.post(`${API_URL}/checkout`, {
+                amount: 5,
                 currency: "INR",
             });
 
-            // Razorpay options
             const options = {
-                key: key, // Razorpay Key ID
-                amount: order.amount, // Amount in currency subunits
+                key,
+                amount: order.amount,
                 currency: order.currency,
                 name: "Lapify.com",
                 description: "Test Transaction",
-                image: "Picture1.png",
-                order_id: order.id, // Order ID from Razorpay
-                callback_url: "http://localhost:5000/paymentVerification",
-                prefill: {
-                    name: "Tejas",
-                    email: "yogeshtejaslalitha@gmail.com",
-                    contact: "1234567890",
-                },
-                notes: {
-                    address: "Lapify Headquarters",
-                },
-                theme: {
-                    color: "#3399cc",
-                },
+                image: "/Picture1.png",
+                order_id: order.id,
+                callback_url: `${API_URL}/paymentVerification`,
+                prefill: { name: "Lapify Customer", email: "customer@example.com", contact: "1234567890" },
+                notes: { address: "Lapify Headquarters" },
+                theme: { color: "#3399cc" },
             };
 
             const razorpay = new window.Razorpay(options);
             razorpay.open();
         } catch (error) {
             console.error("Error during checkout:", error);
+            alert("Payment checkout failed");
         }
     };
 
@@ -108,7 +92,7 @@ export default function Otp() {
                             <br />
                             <input
                                 type="text"
-                                placeholder="Enter OTP 6 digit number"
+                                placeholder="Enter 6 digit OTP"
                                 value={userOtp}
                                 onChange={e => setUserOtp(e.target.value)}
                                 className="w-full px-4 py-2 mb-4 text-gray-700 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:outline-none"

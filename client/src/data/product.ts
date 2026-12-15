@@ -1,4 +1,3 @@
-
 const products = [
   {
     id: 1,
@@ -35,6 +34,131 @@ const products = [
     title: "MacBook Air M1",
     amount: 10,
     description: ["Apple M1 Chip", "8GB RAM | 256GB SSD", "Retina Display"],
+  },
+  {
+    id: 5,
+    image: "dell.jpg",
+    title: "Dell XPS 13",
+    amount: 79990,
+    description: [
+      "Intel Core i7 - 12th Generation",
+      "16GB RAM | 512GB SSD",
+      "13-inch OLED Display",
+    ],
+  },
+  {
+    id: 6,
+    image: "HP_pavilion.jpg",
+    title: "Lenovo IdeaPad Slim 5",
+    amount: 52990,
+    description: [
+      "AMD Ryzen 7",
+      "16GB RAM | 512GB SSD",
+      "14-inch Full HD Display",
+    ],
+  },
+  {
+    id: 7,
+    image: "dell.jpg",
+    title: "ASUS Vivobook 15",
+    amount: 45990,
+    description: [
+      "Intel Core i5 - 12th Generation",
+      "8GB RAM | 512GB SSD",
+      "15.6-inch Full HD Display",
+    ],
+  },
+  {
+    id: 8,
+    image: "HP_pavilion.jpg",
+    title: "Acer Aspire 7",
+    amount: 62990,
+    description: [
+      "AMD Ryzen 5",
+      "16GB RAM | 512GB SSD",
+      "NVIDIA GTX 1650 Graphics",
+    ],
+  },
+  {
+    id: 9,
+    image: "macbook_air.jpg",
+    title: "MacBook Air M2",
+    amount: 89990,
+    description: [
+      "Apple M2 Chip",
+      "8GB RAM | 256GB SSD",
+      "Liquid Retina Display",
+    ],
+  },
+  {
+    id: 10,
+    image: "dell.jpg",
+    title: "Samsung Galaxy Book3",
+    amount: 67990,
+    description: ["Intel Core i5 - 13th Generation", "16GB RAM | 512GB SSD", "15.6-inch Full HD AMOLED"],
+  },
+  {
+    id: 11,
+    image: "HP_pavilion.jpg",
+    title: "MSI Katana 15",
+    amount: 84990,
+    description: ["Intel Core i7 - 13th Generation", "16GB RAM | 1TB SSD", "NVIDIA RTX 4060 Graphics"],
+  },
+  {
+    id: 12,
+    image: "dell.jpg",
+    title: "Lenovo Yoga 7",
+    amount: 74990,
+    description: ["AMD Ryzen 7", "16GB RAM | 1TB SSD", "14-inch 2.8K OLED Touch"],
+  },
+  {
+    id: 13,
+    image: "HP_pavilion.jpg",
+    title: "Huawei MateBook 14",
+    amount: 56990,
+    description: ["Intel Core i5 - 11th Generation", "16GB RAM | 512GB SSD", "14-inch 2K Touch Display"],
+  },
+  {
+    id: 14,
+    image: "dell.jpg",
+    title: "Xiaomi Notebook Ultra",
+    amount: 59990,
+    description: ["Intel Core i5 - 11th Generation", "16GB RAM | 512GB SSD", "15.6-inch 3.2K Display"],
+  },
+  {
+    id: 15,
+    image: "HP_pavilion.jpg",
+    title: "LG Gram 16",
+    amount: 94990,
+    description: ["Intel Core i7 - 13th Generation", "16GB RAM | 1TB SSD", "16-inch WQXGA Display"],
+  },
+  {
+    id: 16,
+    image: "dell.jpg",
+    title: "HP Victus 16",
+    amount: 82990,
+    description: ["AMD Ryzen 7", "16GB RAM | 512GB SSD", "NVIDIA RTX 4050 Graphics"],
+  },
+  {
+    id: 17,
+    image: "HP_pavilion.jpg",
+    title: "Infinix INBOOK Y2 Plus",
+    amount: 32990,
+    description: ["Intel Core i3 - 13th Generation", "8GB RAM | 512GB SSD", "15.6-inch Full HD Display"],
+  },
+  {
+    id: 18,
+    image: "dell.jpg",
+    title: "Razer Blade 14",
+    amount: 179990,
+    description: ["AMD Ryzen 9", "32GB RAM | 1TB SSD", "NVIDIA RTX 4070 Graphics"],
+  },
+  {
+    id: 19,
+    image: "macbook_air.jpg",
+    title: "Microsoft Surface Laptop 5",
+    amount: 99990,
+    description: ["Intel Core i7 - 12th Generation", "16GB RAM | 512GB SSD", "13.5-inch PixelSense Touch"],
   },
 ];
 

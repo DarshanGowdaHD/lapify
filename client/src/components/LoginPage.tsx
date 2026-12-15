@@ -17,108 +17,93 @@ import { GoogleLogin } from "@react-oauth/google";
 import { jwtDecode } from 'jwt-decode';
 import axios from 'axios';
 
-
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 const GoogleLoginButton = () => {
   const navigate = useNavigate();
+
   const handleSuccess = async (credentialResponse: { credential?: string }) => {
-    if (credentialResponse.credential && typeof credentialResponse.credential === "string") {
-      // Decode the Google credential
+    if (!credentialResponse.credential) {
+      alert("Google did not return a login credential. Please try again.");
+      return;
+    }
+
+    try {
       interface DecodedToken {
         sub: string;
         name: string;
         email: string;
       }
 
-      const decoded: DecodedToken = jwtDecode<DecodedToken>(credentialResponse.credential);
-
-      // Prepare user data
-      const userData = {
-        googleId: decoded.sub, // Google ID
+      const decoded = jwtDecode<DecodedToken>(credentialResponse.credential);
+      const response = await axios.post(`${API_URL}/api/save-google-id`, {
+        googleId: decoded.sub,
         name: decoded.name,
         email: decoded.email,
-      };
+      });
 
-      try {
-        // Send the data to the backend API
-        const response = await axios.post(
-          "http://localhost:5000/api/save-google-id", // Backend API endpoint
-          userData
-        );
-        console.log("Response from server:", response.data);
-        navigate("/home"); // Redirect to home page
-        
-      } catch (error) {
-        console.error("Error saving Google ID:", error);
-      }
-    } else {
-      console.error("Credential is undefined");
+      console.log("Google login response:", response.data);
+      navigate("/listof");
+    } catch (error) {
+      console.error("Google login failed:", error);
+      alert("Google login failed. Please check the backend and try again.");
     }
   };
+
   return (
-    <div>
-      <GoogleLogin
-        onSuccess={handleSuccess}
-        onError={() => {
-          console.log("Login Failed");
-        }}
-        auto_select={true}
-      />
-    </div>
+    <GoogleLogin
+      onSuccess={handleSuccess}
+      onError={() => alert("Google login was cancelled or blocked. Check authorized JavaScript origins in Google Cloud.")}
+      auto_select={false}
+      context="signin"
+    />
   );
 };
 
-
-
 export default function LoginPage({
-
   className,
   ...props
 }: React.ComponentProps<"div">) {
-
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleLoginEvent = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
 
     try {
-      const response = await axios.post("http://localhost:5000/api/save-email-user", {
+      const response = await axios.post(`${API_URL}/api/login-email-user`, {
         email,
         password,
       });
-      console.log("Response from server:", response.data);
-      alert("User saved successfully!");
-      navigate("/Listof"); // Redirect to home page
+
+      console.log("Login response:", response.data);
+      navigate("/listof");
     } catch (error) {
-      console.error("Error saving user:", error);
-      alert("Error saving user. Please try again.");
+      console.error("Login failed:", error);
+
+      if (axios.isAxiosError(error)) {
+        alert(error.response?.data?.error || "Unable to reach the server. Make sure the backend is running.");
+      } else {
+        alert("Login failed. Please try again.");
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
+
   return (
     <div className={cn("flex flex-col gap-3", className)} {...props}>
       <Card>
         <CardHeader>
           <CardTitle className="flex justify-between">
-            <div>
-              <p className="text-2xl">
-                Lapify.com
-              </p>
-            </div>
-            <div>
-              <img src="Picture1.png" alt="" className="h-14 w-14" />
-            </div>
+            <p className="text-2xl">Lapify.com</p>
+            <img src="/Picture1.png" alt="Lapify" className="h-14 w-14" />
           </CardTitle>
-
-          <CardTitle>
-            <div>
-              Login to your account
-            </div>
-          </CardTitle>
-          <CardDescription>
-            Enter your email below to login to your account
-          </CardDescription>
+          <CardTitle>Login to your account</CardTitle>
+          <CardDescription>Enter your email below to login to your account</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLoginEvent} className="grid gap-4">
@@ -129,39 +114,38 @@ export default function LoginPage({
                   id="email"
                   type="email"
                   placeholder="m@example.com"
+                  value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
                 />
               </div>
-              <div className="grid gap-3">
-                <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
-                  <a
-                    href="#"
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                  >
-                    Forgot your password?
-                  </a>
-                </div>
-                <Input id="password" type="password" required value={password} 
-                onChange={(e)=>setPassword(e.target.value)}/>
-              </div>
-              <div className="flex flex-col gap-3">
-                <Button type="submit" className="w-full">
-                  Login
-                </Button>
 
+              <div className="grid gap-3">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                  {isSubmitting ? "Logging in..." : "Login"}
+                </Button>
                 <div className="flex items-center justify-center">
                   <GoogleLoginButton />
                 </div>
-
               </div>
             </div>
+
             <div className="mt-4 text-center text-sm">
               Don&apos;t have an account?{" "}
-              <a href="#" className="underline underline-offset-4">
+              <button type="button" className="underline underline-offset-4" onClick={() => navigate("/signup")}>
                 Sign up
-              </a>
+              </button>
             </div>
           </form>
         </CardContent>

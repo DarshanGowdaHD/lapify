@@ -36,35 +36,35 @@ const Home: React.FC = () => {
                 <Navbar />
             </div>
 
-            <div className='bg-black text-white h-[100vh] p-8'>
+            <div className='bg-black text-white min-h-screen p-8'>
                 <div className='py-4'>
                     <p className='text-6xl font-bold items-left ml-5 mt-10'>
                         Pricing
                     </p>
                     <p className='text-3xl font-bold items-left ml-5 my-5'>
-                        Ranging from 30000INR to 100000INR
+                        Ranging from ₹32,990 to ₹179,990
                     </p>
                 </div>
 
                 {isLoading ? (
                     // Show Skeleton during loading
-                    <div className="lg:grid grid-cols-4 m-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 m-5 gap-4">
                         {Array(4).fill(0).map((_, index) => (
                             <div key={index} className="flex flex-col space-y-3">
-                                <Skeleton className="h-[250px] w-[320px] rounded-sm" />
+                                <Skeleton className="h-[250px] w-full rounded-sm" />
                                 <div className="space-y-2">
-                                    <Skeleton className="h-4 w-[320px]" />
-                                    <Skeleton className="h-4 w-[320px]" />
-                                    <Skeleton className="h-4 w-[250px]" />
-                                    <Skeleton className="h-4 w-[200px]" />
-                                    <Skeleton className="h-10 w-[80px]" />
+                                    <Skeleton className="h-4 w-full" />
+                                    <Skeleton className="h-4 w-full" />
+                                    <Skeleton className="h-4 w-3/4" />
+                                    <Skeleton className="h-4 w-2/3" />
+                                    <Skeleton className="h-10 w-20" />
                                 </div>
                             </div>
                         ))}
                     </div>
                 ) : (
                     // Show actual content after loading
-                    <div className="lg:grid grid-cols-4 m-5 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 m-5 gap-4">
                         {products.map((product, index) => (
                             <motion.div
                                 key={product.id}

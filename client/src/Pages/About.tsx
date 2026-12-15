@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import '../App.css'
-  // Place your image in src/assets/
 
 const AboutUs = () => {
   const [showMore, setShowMore] = useState(false);
@@ -43,7 +42,7 @@ const AboutUs = () => {
         </div>
 
         <div className="about-image">
-          <img src={aboutImage} alt="About Lapify" />
+          <img src="/Picture1.png" alt="Lapify" />
         </div>
       </div>
     </div>

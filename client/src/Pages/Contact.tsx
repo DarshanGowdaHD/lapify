@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { ChangeEvent, FormEvent, useState } from 'react';
 // import './ContactUs.css';
 
 const Contact = () => {
@@ -8,15 +8,15 @@ const Contact = () => {
     message: '',
   });
 
-  const handleChange = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData((previous) => ({
+      ...previous,
+      [event.target.name]: event.target.value,
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     // You can integrate an API or EmailJS here
     alert("Thanks for contacting us, " + formData.name + "!");
     setFormData({ name: '', email: '', message: '' });
@@ -49,7 +49,7 @@ const Contact = () => {
           <textarea
             name="message"
             placeholder="Your Message"
-            rows="5"
+            rows={5}
             value={formData.message}
             onChange={handleChange}
             className="m-4 rounded-2xl p-4 bg-white text-black"
